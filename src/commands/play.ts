@@ -50,7 +50,6 @@ const PlayCommand: DiscordCommand = {
         `,
       });
     } catch (err) {
-      logger.error({ err }, 'Error while playing a track');
       if (isNotFoundError(err)) {
         return interaction.editReply({
           content: `Track not found for a given URL\n${url}`,
