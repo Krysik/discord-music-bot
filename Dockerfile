@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM node:23-bookworm-slim AS pnpm-base
+FROM node:26.15.1-bookworm-slim AS pnpm-base
 
 WORKDIR /app
 RUN npm install -g corepack@0.36.0 \
@@ -52,7 +52,7 @@ COPY src ./src
 RUN pnpm run build
 
 
-FROM node:23-bookworm-slim AS prod-runner
+FROM node:26.15.1-bookworm-slim AS prod-runner
 
 ENV NODE_ENV=production
 RUN apt-get -y update \
