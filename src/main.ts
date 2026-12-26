@@ -5,6 +5,7 @@ import { YoutubeiExtractor } from 'discord-player-youtubei';
 import { runBot } from './bot';
 import { logger } from './logger';
 import { registerPlayerEvents } from './playerEvents';
+import { createYoutubeStream } from './youtubeStream';
 
 async function shutdown({
   discord,
@@ -55,6 +56,8 @@ async function main() {
     // audio player just hangs in "buffering" forever. yt-dlp still resolves
     // those, so route stream extraction through it.
     useYoutubeDL: true,
+    // Takes over streaming; the flag above still keeps the yt-dlp binary updated.
+    createStream: createYoutubeStream({ logger }),
   });
 
   try {
