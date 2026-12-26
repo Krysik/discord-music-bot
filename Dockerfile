@@ -20,9 +20,10 @@ RUN apt-get -y update \
 # /app, so this only needs the toolchain and the dependencies.
 FROM build-base AS base
 
+# yt-dlp runs on the system Python, which needs the system CA store (Node bundles its own).
 RUN apt-get -y update \
     && apt-get -y upgrade \
-    && apt-get install -y --no-install-recommends ffmpeg \
+    && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
@@ -55,9 +56,10 @@ RUN pnpm run build
 FROM node:26.15.1-bookworm-slim AS prod-runner
 
 ENV NODE_ENV=production
+# yt-dlp runs on the system Python, which needs the system CA store (Node bundles its own).
 RUN apt-get -y update \
     && apt-get -y upgrade \
-    && apt-get install -y --no-install-recommends ffmpeg python3 \
+    && apt-get install -y --no-install-recommends ffmpeg python3 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
